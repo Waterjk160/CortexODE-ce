@@ -1,0 +1,33 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Debug CortexODE - surf training",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/train.py",
+        "console": "integratedTerminal",
+        "env": {
+          "PYTHONPATH": "${workspaceFolder}",
+          "CUDA_VISIBLE_DEVICES": "0"
+        },
+        "args": [
+          "--train_type", "surf",
+          "--data_dir", "/public_bme2/bme-dgshen/caoshui2024/Qilu_1400data/Step04_sMRI_Signal_Surfaces",  // ← 替换为真实 data_path
+          "--model_dir", "/home_data/home/caoshui2024/DeepLearning_BrainMLSR/CortexODE/ckpts/experiment_4/",  // 或用变量: $model_save_path
+          "--datasplit_csv", "/home_data/home/caoshui2024/DeepLearning_BrainMLSR/CortexODE/data/subject_split.csv",  // ← 替换
+          // "--pretrained_path", "/home_data/home/caoshui2024/DeepLearning_BrainMLSR/CortexODE/ckpts/experiment_3/model_outer_5T_lh_exp1_500epochs.pt",  // 可选
+          "--data_name", "5T",
+          "--surf_hemi", "lh",
+          "--surf_type", "outer",
+          "--n_epochs", "500",
+          "--tag", "exp1",
+          "--solver", "euler",
+          "--step_size", "0.1",
+          "--device", "gpu"
+        ],
+        "cwd": "${workspaceFolder}",
+        "justMyCode": true
+      }
+    ]
+  }
